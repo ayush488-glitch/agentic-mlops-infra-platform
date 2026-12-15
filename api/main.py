@@ -85,4 +85,7 @@ def me(email=Depends(user)):
     return {"email": email}
 
 
+from api.connectors.routes import router
+app.include_router(router, dependencies=[Depends(user)])
+
 app.mount("/", StaticFiles(directory="/web" if container else "web/dist", html=True))
