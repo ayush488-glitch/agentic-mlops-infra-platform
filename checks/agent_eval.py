@@ -13,6 +13,7 @@ fields = ["route", "proposal", "final"]
 output = Path(".local")/sys.argv[1]
 output.mkdir(exist_ok=False)
 (output/"fixture.sha256").write_text(hashlib.sha256(fixture.read_bytes()).hexdigest())
+versions = sys.argv[2:] or ["v1","v2","v3"]
 model = Haiku()
 
 
@@ -36,10 +37,10 @@ def run(pair):
 
 
 with ThreadPoolExecutor(max_workers=4) as pool:
-    rows = list(pool.map(run, [(v,k) for k in cases for v in ["v1","v2"]]))
-for version in ["v1", "v2"]:
+    rows = list(pool.map(run, [(v,k) for k in cases for v in versions]))
+for version in versions:
     selected = [r for r in rows if r["version"]==version]
     print(version, {f:[sum(col) for col in zip(*(r[f] for r in selected))] for f in ("first","corrected")},
           "missing", [r["case"] for r in selected if r["paused"]], "microUSD",sum(r["cost"] for r in selected))
-if not all(all(r["corrected"]) for r in rows if r["version"]=="v2"):
+if not all(all(r["corrected"]) for r in rows if r["version"]==versions[-1]):
     raise SystemExit("Candidate evaluation incomplete or incorrect")

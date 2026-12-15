@@ -7,7 +7,11 @@ from langgraph.graph import StateGraph, START, END
 
 SKILLS = Path(__file__).parent / "skills/v1"
 ROLES = ["discovery", "training", "evaluation"]
-ACTIONS = "ASK QUERY FIX TRAIN CHECK WAIT PICK_A PICK_B APPROVAL BLOCK DEPLOY".split()
+ACTIONS = {
+    "discovery": "ASK QUERY BLOCK WAIT".split(),
+    "training": "FIX TRAIN CHECK WAIT BLOCK".split(),
+    "evaluation": "PICK_A PICK_B APPROVAL BLOCK DEPLOY WAIT".split(),
+}
 
 
 class Model(Protocol):
@@ -25,9 +29,14 @@ def supervisor(model: Model, record, skills=SKILLS):
             if role == "supervisor":
                 parts = skill.split("## Review")
                 skill = parts[0] if phase == "route" else parts[-1]
-            allowed = ROLES if phase == "route" else state.get("actions", ACTIONS)
+            allowed = ROLES if phase == "route" else state.get("actions", ACTIONS[state["route"]])
             context = {k: state[k] for k in ("goal", "evidence", "proposal", "update")
                        if k in state and (k not in ("proposal", "update") or phase == "final")}
+            if phase == "final":
+                # A reviewer may halt an operation, never upgrade advice to execution.
+                allowed = [a for a in allowed if a not in {"TRAIN","QUERY","DEPLOY"} or a == state["proposal"]]
+                context["specialist"] = state["route"]
+                skill += "\nGive the next advice for this specialist. Preserve a valid proposal when there is no material change. Only an explicit request to publish may use DEPLOY."
             prompt = f"{skill}\n{json.dumps(context)}\nReturn only one {phase} from {allowed}. No explanation."
             for attempt in range(2):
                 event = dict(request=state["id"], step=state.get("step", "plan"), time=time.time(),
