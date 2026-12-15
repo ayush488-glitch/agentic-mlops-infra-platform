@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+umask 077
+mkdir -p .local
+test -s .local/db || openssl rand -hex 24 > .local/db
+export DB_PASSWORD="$(cat .local/db)"
+if command -v docker-compose >/dev/null; then exec docker-compose "$@"; fi
+exec docker compose "$@"

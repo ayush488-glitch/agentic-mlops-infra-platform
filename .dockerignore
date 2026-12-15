@@ -1,0 +1,6 @@
+*
+!api/
+!web/
+web/*
+!web/dist/
+**/__pycache__/
