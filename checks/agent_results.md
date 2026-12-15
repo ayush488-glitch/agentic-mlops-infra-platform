@@ -11,3 +11,5 @@ Expectations frozen in 7ac78f0. Each column counts correct choices out of 19. Fi
 | 5 / v4 | 19 | 19 | 19 | 0.014475 | 11.2 |
 
 Batch 4 wrongly turned two algorithm corrections into training. Batch 5 prevents review from escalating advice to execution. Cases Q–S were fresh at the first evaluation and reused during tuning. These results do not estimate performance on unseen requests. No external ML operations ran in these tests.
+
+The integration audit reran v4 with the same 19 cases after adding the execution veto. All 19 first and final decisions matched at each of the three phases. Recorded cost was $0.014475. The separate isolated test rejects RUN after WAIT.

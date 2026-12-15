@@ -5,7 +5,7 @@ import joblib
 import pandas as pd
 from workspace import signin
 from api.registry.models import verify
-from api.serving.local import ROOT, ACTIVE, switch, write, MLflow
+from api.serving.local import ROOT, switch, write, MLflow
 
 candidate = json.loads((ROOT/"registration.json").read_text())
 previous = json.loads((ROOT/"previous.json").read_text())

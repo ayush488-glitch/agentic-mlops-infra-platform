@@ -1,1 +1,96 @@
-*{box-sizing:border-box}body{margin:0;color:#262627;font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,sans-serif;background:#fafafa}form{margin:20vh auto;padding:36px;background:white;max-width:390px;border:1px solid #eee;border-radius:20px;display:grid;gap:16px;box-shadow:0 6px 30px #00000006}h1{font-size:28px;letter-spacing:-1px;margin:0 0 12px}small{color:#71717a;letter-spacing:.07em;font-size:11px}
+body {
+  margin: 0;
+  background: #f7f7f7;
+  font:
+    14px/1.5 Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  color: #242427;
+}
+#root,
+.ui-as {
+  height: 100dvh !important;
+  max-height: none !important;
+}
+#root > form,
+.message {
+  margin: 20vh auto;
+  padding: 34px;
+  background: white;
+  max-width: 390px;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 6px 30px #00000006;
+}
+#root > form h1 {
+  font-weight: 550;
+  margin: 0;
+}
+#root > form small {
+  letter-spacing: 0.05em;
+  color: #777;
+}
+.notice {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #242427;
+  color: white;
+  border: none;
+}
+dialog {
+  max-height: 75vh;
+  width: min(540px, 82vw);
+  color: inherit;
+  background: white;
+  border: 1px solid #e7e7e7;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 15px 70px #0002;
+}
+dialog::backdrop {
+  background: #0002;
+}
+dialog h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  margin-top: 0;
+}
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+dialog footer,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+dialog p {
+  color: #555;
+}
+dialog details {
+  border-top: 1px solid #eee;
+  padding: 10px 0;
+}
+dialog summary {
+  cursor: pointer;
+}
+.ui-as-rev__content .outcomes {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 0;
+}
