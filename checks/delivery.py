@@ -16,7 +16,7 @@ def verify(branch, default, head, pr, issue):
         raise ValueError("Expected an open draft in this repository")
     if pr["baseRefName"] != default or pr["headRefName"] != branch or pr["headRefOid"] != head:
         raise ValueError("PR base, branch or commit differs from checkout")
-    if not issue or issue["state"] != "OPEN" or "pull_request" in issue:
+    if not issue or issue["state"] != "open" or "pull_request" in issue:
         raise ValueError("Expected an open issue")
     task = issue["title"].split()[0].lower()
     if branch != f'task/{issue["number"]}-{task}':
@@ -44,6 +44,7 @@ def main():
     for label, changes in [
         ("default branch", {"branch": default}),
         ("missing issue", {"issue": None}),
+        ("closed issue", {"issue": dict(issue, state="closed")}),
         ("missing link", {"pr": dict(pr, closingIssuesReferences=[])}),
         ("stale commit", {"pr": dict(pr, headRefOid="")}),
         ("non-draft", {"pr": dict(pr, isDraft=False)}),
