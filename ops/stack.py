@@ -22,9 +22,12 @@ def initialize():
     verify(root / "download", receipt)
     if json.loads((root / "active.json").read_text())["version"] != receipt["artifact"]:
         raise ValueError("Local service mismatch")
+    verifier = (root / "workspace-verifier").read_bytes()
+    if len(verifier) != 80:
+        raise ValueError("Missing owner verifier")
     config = {k: os.environ[k] for k in ("WANDB_API_KEY", "ANTHROPIC_API_KEY")}
     config["TIGER_READ_DSN"] = Tiger().connection_string()
-    compose("up", "-d", "--no-build", "--pull", "never", "db", "inbox")
+    compose("up", "-d", "--no-build", "--pull", "never", "db")
     compose(
         "up",
         "-d",
@@ -36,6 +39,15 @@ def initialize():
         "app",
         "model",
         "prometheus",
+    )
+    compose(
+        "exec",
+        "-T",
+        "app",
+        "sh",
+        "-ec",
+        "umask 077; cat > /dev/shm/owner",
+        input=verifier,
     )
     compose("cp", "ops/prometheus.yml", "prometheus:/tmp/scrape.yml")
     for name in ["download", "snapshot", "active.json", "registration.json"]:

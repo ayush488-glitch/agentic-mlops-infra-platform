@@ -29,3 +29,9 @@ The source for all seven views is the supplied Prototype V2 export. The integrat
 Request 3c3957b4 had 71 successful prediction probes. Request 529ad17e had 77 successful probes during 41.46 seconds of observation including Experiment, median 16.1 ms and maximum 210.7 ms. The highest of 21 combined container samples was 885.34 MiB against 3.875 GiB total caps. Sampling can miss peaks and excludes host overhead. No probe failures occurred in these intervals. Request receipts remain in PostgreSQL and raw measurements stay local.
 
 The supervisor trial finding was addressed with phase-specific validation, one correction, a request-level pause and a veto on escalating WAIT to RUN. The churn trial findings drove explicit scopes, separate tracking and registry checks, dated splits, held-out selection, typed drift and both rollback injections. The open items above remain acceptance gaps even when their local scripts pass.
+
+## Password follow-up · issue 31
+
+The single-owner password replaces the email method in FR-1 and AC-13 by user request. The five-service measurements above describe the earlier run. The four-service stack now has 3.75 GiB in combined limits. No new training benchmark was run for this change.
+
+The in-app browser showed a masked field and denied an invalid password. checks/workspace.py verified successful API login, private request and prediction access controls, cross-origin denial, logout and rejection of a revoked session. checks/owner.py used temporary PostgreSQL tables for secure cookies, expiration, credential rotation and throttling. checks/rehearsal.py rechecked stored receipts and a current prediction. checks/release.py passed the separate local HTTPS rollback and 1,000-prediction comparison. Independent review and remote verification remain pending.
