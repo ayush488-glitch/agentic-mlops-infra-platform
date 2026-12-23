@@ -4,6 +4,7 @@ if [ ! -f .local/key.pem ]; then
   openssl req -x509 -newkey rsa:2048 -nodes -keyout .local/key.pem -out .local/cert.pem -days 2 -subj /CN=localhost -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost'
 fi
 if [ "${1:-}" = tls ]; then
+  export METRICS_PORT=18503
   exec uvicorn api.main:app --no-access-log --host 127.0.0.1 --port 18443 --ssl-certfile .local/cert.pem --ssl-keyfile .local/key.pem
 fi
 exec uvicorn api.main:app --no-access-log --host 127.0.0.1 --port 18180

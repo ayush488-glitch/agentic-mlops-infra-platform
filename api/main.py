@@ -91,4 +91,10 @@ app.include_router(router, dependencies=[Depends(user)])
 from api.serving.local import router as serving
 app.include_router(serving, dependencies=[Depends(user)])
 
+from api.monitoring.signals import measure
+app.middleware("http")(measure)
+if os.getenv("METRICS_PORT"):
+    from prometheus_client import start_http_server
+    start_http_server(int(os.environ["METRICS_PORT"]), addr="127.0.0.1")
+
 app.mount("/", StaticFiles(directory="/web" if container else "web/dist", html=True))
