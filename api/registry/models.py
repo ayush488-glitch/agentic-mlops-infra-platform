@@ -2,7 +2,6 @@ import json
 import platform
 import re
 import subprocess
-from pathlib import Path
 from typing import Protocol
 
 from api.registry.access import PROJECT, COLLECTION

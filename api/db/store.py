@@ -2,7 +2,7 @@ import hashlib
 import json
 import uuid
 from psycopg.types.json import Jsonb
-from api.main import db
+from api.db.connection import db
 
 
 def init():

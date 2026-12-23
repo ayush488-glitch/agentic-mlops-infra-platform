@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 from typing import Protocol
 
@@ -21,12 +22,16 @@ def tiger(*args):
 
 
 class Tiger:
-    def connect(self):
+    def connection_string(self):
         service = next((s for s in json.loads(tiger("service", "list", "-o", "json"))
                         if s["name"] == "mlops-churn-rehearsal"), None)
         if not service:
             raise ConnectionError("No selected service")
         dsn = tiger("db", "connection-string", service["service_id"], "--with-password", "--read-only")
+        return dsn
+
+    def connect(self):
+        dsn = os.environ.get("TIGER_READ_DSN") or self.connection_string()
         conn = psycopg.connect(dsn, sslmode="require", connect_timeout=10)
         conn.read_only = True
         return conn

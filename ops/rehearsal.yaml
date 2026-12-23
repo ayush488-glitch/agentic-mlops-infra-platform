@@ -1,0 +1,37 @@
+services:
+  db:
+    mem_limit: 384m
+  inbox:
+    mem_limit: 128m
+  app:
+    image: agentic-mlops-app:latest
+    mem_limit: 2048m
+    command: ["python","-m","api.bootstrap","workspace"]
+    volumes: [runtime:/srv/.local]
+    environment:
+      METRICS_PORT: "18503"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      GX_ANALYTICS_ENABLED: "false"
+      DVC_NO_ANALYTICS: "1"
+      WANDB_SILENT: "true"
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+  model:
+    image: agentic-mlops-app:latest
+    network_mode: service:app
+    mem_limit: 1024m
+    command: ["python","-m","api.bootstrap","model"]
+    volumes: [runtime:/srv/.local:ro]
+    environment:
+      OMP_NUM_THREADS: "1"
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    network_mode: service:app
+    mem_limit: 384m
+    entrypoint: ["/bin/sh","-ec"]
+    command: ["until [ -s /tmp/scrape.yml ]; do sleep 1; done; exec /bin/prometheus --config.file=/tmp/scrape.yml --storage.tsdb.path=/prometheus --web.listen-address=127.0.0.1:18504"]
+volumes:
+  runtime:
