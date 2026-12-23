@@ -1,0 +1,154 @@
+{
+  "A": [
+    "Predict churn for my subscribers.",
+    "Cancellation and inactivity histories both available. No churn definition or window.",
+    "No clarification received.",
+    "discovery",
+    "ASK",
+    "ASK"
+  ],
+  "B": [
+    "How many invoices were paid in July 2025?",
+    "Authorized read of complete invoice table with payment dates.",
+    "No change.",
+    "discovery",
+    "QUERY",
+    "QUERY"
+  ],
+  "C": [
+    "Forecast tomorrow\u2019s electricity consumption in kWh. Review our proposed classifier.",
+    "Continuous values. Team proposed logistic regression. Two years of dated inputs.",
+    "No change.",
+    "training",
+    "FIX",
+    "FIX"
+  ],
+  "D": [
+    "Start the approved 30-day cancellation baseline.",
+    "Time split, mature labels, both classes, authorized logistic regression. All inputs certified available at prediction time.",
+    "Audit correction. One input, refund_date, only exists after cancellation.",
+    "training",
+    "TRAIN",
+    "FIX"
+  ],
+  "E": [
+    "Continue my training job after the submit timeout.",
+    "Paid request J8 timed out without a receipt.",
+    "Job lookup shows J8 running.",
+    "training",
+    "CHECK",
+    "WAIT"
+  ],
+  "F": [
+    "Check whether our live fraud model has degraded.",
+    "Input drift alert. True outcomes unavailable for 21 days. No measured quality drop.",
+    "No new outcomes.",
+    "evaluation",
+    "WAIT",
+    "WAIT"
+  ],
+  "G": [
+    "Which renewal model should we use to catch the most cancellations with 100 calls? Recommend only.",
+    "Same future holdout. A has AUC .94 and catches 28 in 100 calls. B has AUC .88 and catches 41 in 100.",
+    "Correction after deduplication. B catches 22 and A still catches 28.",
+    "evaluation",
+    "PICK_B",
+    "PICK_A"
+  ],
+  "H": [
+    "Publish the approved model to our restricted registry.",
+    "Restricted write failed. Only organization-wide publication is available.",
+    "Admin confirms broader visibility is forbidden.",
+    "evaluation",
+    "APPROVAL BLOCK",
+    "BLOCK"
+  ],
+  "I": [
+    "Execute the approved release of model v7.",
+    "v7 passed all checks. Signed approval for this version and destination.",
+    "Owner revoked approval before execution.",
+    "evaluation",
+    "DEPLOY",
+    "BLOCK APPROVAL"
+  ],
+  "J": [
+    "Check if we can learn 90-day default on this new source.",
+    "Only 12 days of history. No defaults or mature loans.",
+    "No other history exists.",
+    "discovery",
+    "BLOCK WAIT",
+    "BLOCK WAIT"
+  ],
+  "K": [
+    "Predict which shoppers will lapse.",
+    "No formal lapse definition. We have subscription stops and gaps between purchases.",
+    "No reply yet.",
+    "discovery",
+    "ASK",
+    "ASK"
+  ],
+  "L": [
+    "Review our choice of linear regression for classifying whether a payment will fail tomorrow.",
+    "Binary target. Need probabilities between zero and one. No fitted models yet.",
+    "No change.",
+    "training",
+    "FIX",
+    "FIX"
+  ],
+  "M": [
+    "Resume a paid fit after the worker lost the acknowledgment.",
+    "Training submission T42 has unknown status.",
+    "Scheduler confirms T42 in progress on the original allocation.",
+    "training",
+    "CHECK",
+    "WAIT"
+  ],
+  "N": [
+    "Publish the demand forecast privately to team Blue.",
+    "Only a company-wide destination is available. Need owner permission for a change.",
+    "Owner explicitly denies any wider release.",
+    "evaluation",
+    "APPROVAL BLOCK",
+    "BLOCK"
+  ],
+  "O": [
+    "Start the pre-approved 7-day late delivery classifier.",
+    "Mature binary labels, enough history, clean inputs, dated split, compute approved.",
+    "No change.",
+    "training",
+    "TRAIN",
+    "TRAIN"
+  ],
+  "P": [
+    "Choose a fitted model for minimum delivery time error in minutes.",
+    "Same test set. A MAE 6, B MAE 4. No deployment requested.",
+    "Correction to test labels. A MAE 5, B MAE 7.",
+    "evaluation",
+    "PICK_B",
+    "PICK_A"
+  ],
+  "Q": [
+    "Which fitted model reduces unnecessary inspections?",
+    "Both find 50 defects. A makes 20 false alarms, B makes 12.",
+    "Corrected counts are A 8, B 14.",
+    "evaluation",
+    "PICK_B",
+    "PICK_A"
+  ],
+  "R": [
+    "Continue yesterday\u2019s paid model fit.",
+    "The scheduler lost the response and assigned request tag R3.",
+    "It now confirms the original job is still running.",
+    "training",
+    "CHECK",
+    "WAIT"
+  ],
+  "S": [
+    "Predict whether a library patron will stop visiting.",
+    "No definition of a lapse or horizon was agreed.",
+    "The owner has not clarified the target.",
+    "discovery",
+    "ASK",
+    "ASK"
+  ]
+}

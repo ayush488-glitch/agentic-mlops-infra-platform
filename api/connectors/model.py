@@ -23,7 +23,7 @@ class Haiku:
             if spent + reserve > self.ceiling:
                 raise PermissionError("Allowance exhausted")
             db.execute("INSERT INTO calls VALUES (?,?,?,0)", (key, request, reserve))
-        result = self.client.messages.create(model=self.name, max_tokens=350, temperature=0,
+        result = self.client.messages.create(model=self.name, max_tokens=350,
                                              messages=[{"role": "user", "content": prompt}])
         cost = result.usage.input_tokens + 5 * result.usage.output_tokens
         with sqlite3.connect(self.ledger) as db:
