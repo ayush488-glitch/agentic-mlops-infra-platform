@@ -1,0 +1,26 @@
+name: agentic-mlops
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set local DB_PASSWORD}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+    ports: ["127.0.0.1:55435:5432"]
+  inbox:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:18025:8025","127.0.0.1:11025:1025"]
+  app:
+    build: {context: ., dockerfile: api/Dockerfile}
+    depends_on:
+      db: {condition: service_healthy}
+      inbox: {condition: service_started}
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:?set local DB_PASSWORD}
+      CONTAINER: "1"
+    ports: ["127.0.0.1:18180:8000"]
+volumes:
+  pg:

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.genesis/local/
+.venv/
+__pycache__/
+node_modules/
+web/pro/
+web/dist/
+.local/
+*.pyc
+wandb/
+.great_expectations/
+.evidently/
