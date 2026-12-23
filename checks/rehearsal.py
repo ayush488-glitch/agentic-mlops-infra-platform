@@ -69,7 +69,7 @@ def observe():
         ],
         text=True,
     ).split()
-    assert len(ids) == 5
+    assert len(ids) == 4
     limits = subprocess.check_output(
         ["docker", "inspect", "--format", "{{.HostConfig.Memory}}", *ids], text=True
     )
@@ -79,7 +79,12 @@ def observe():
         request=key, limits=values, probes=probes, elapsed=time.monotonic() - started
     )
     if prior:
-        assert sorted(values) == sorted(prior["limits"])
+        recorded = list(prior["limits"])
+        if len(recorded) == 5:
+            # Historical observations used a fifth 128 MiB Mailpit service.
+            recorded.remove(128 * 1024**2)
+            print("Comparing four application limits with the pre-password observation")
+        assert sorted(values) == sorted(recorded)
     else:
         archive.write_text(json.dumps(evidence))
     print(

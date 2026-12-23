@@ -370,6 +370,10 @@ export function Workspace() {
     sideCards: false,
     chats: undefined,
     onNavigate: navigate,
+    logout: () => act(async () => {
+      await api("logout", {});
+      location.reload();
+    }),
     send,
     step,
     review,

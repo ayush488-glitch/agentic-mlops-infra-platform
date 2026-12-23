@@ -1,24 +1,19 @@
-import hashlib
+from contextlib import asynccontextmanager
 import os
-import secrets
-import smtplib
-from email.message import EmailMessage
-
-from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi import Depends, FastAPI, Request
 from fastapi.staticfiles import StaticFiles
+from api.auth import initialize, origin, router as auth, user
 
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+@asynccontextmanager
+async def lifespan(app):
+    initialize()
+    yield
+
+
+app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 container = bool(os.getenv("CONTAINER"))
-origin = "http://127.0.0.1:18180"
-invited = "pilot@example.test"
-
-
-from api.db.connection import db
-
-
-def digest(value):
-    return hashlib.sha256(value.encode()).hexdigest()
+app.include_router(auth)
 
 
 @app.middleware("http")
@@ -36,74 +31,6 @@ async def protect(request: Request, call_next):
         }
     )
     return response
-
-
-def user(request: Request):
-    with db() as conn:
-        if not conn.execute(
-            "SELECT 1 FROM access_keys WHERE key=%s AND session AND expires>now()",
-            (digest(request.cookies.get("session", "")),),
-        ).fetchone():
-            raise HTTPException(401)
-    return invited
-
-
-@app.on_event("startup")
-def initialize():
-    with db() as conn:
-        conn.execute(
-            "CREATE TABLE IF NOT EXISTS access_keys(key text PRIMARY KEY, session bool, expires timestamptz)"
-        )
-
-
-@app.post("/api/login")
-def login(body: dict):
-    if body.get("email") != invited:
-        raise HTTPException(403)
-    token = secrets.token_urlsafe()
-    with db() as conn:
-        conn.execute("DELETE FROM access_keys WHERE expires<=now()")
-        conn.execute(
-            "INSERT INTO access_keys VALUES (%s,false,now()+interval '10 minutes')",
-            (digest(token),),
-        )
-    message = EmailMessage()
-    message["From"], message["To"], message["Subject"] = (
-        "workspace@example.test",
-        invited,
-        "Open your workspace",
-    )
-    message.set_content(f"{origin}/auth/{token}")
-    with smtplib.SMTP(
-        "inbox" if container else "127.0.0.1", 1025 if container else 11025, timeout=5
-    ) as smtp:
-        smtp.send_message(message)
-    return {"sent": True}
-
-
-@app.get("/auth/{token}")
-def consume(token: str):
-    session = secrets.token_urlsafe()
-    with db() as conn:
-        if not conn.execute(
-            "DELETE FROM access_keys WHERE key=%s AND NOT session AND expires>now() RETURNING 1",
-            (digest(token),),
-        ).fetchone():
-            raise HTTPException(403)
-        conn.execute(
-            "INSERT INTO access_keys VALUES (%s,true,now()+interval '8 hours')",
-            (digest(session),),
-        )
-    response = RedirectResponse("/")
-    response.set_cookie(
-        "session", session, httponly=True, samesite="strict", max_age=28800
-    )
-    return response
-
-
-@app.get("/api/me")
-def me(email=Depends(user)):
-    return {"email": email}
 
 
 from api.connectors.routes import router

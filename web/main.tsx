@@ -20,7 +20,7 @@ export async function api(path: string, body?: unknown) {
   return r.json();
 }
 function App() {
-  const [email, setEmail] = useState(""),
+  const [password, setPassword] = useState(""),
     [status, set] = useState(""),
     [signed, sign] = useState(false);
   useEffect(() => {
@@ -34,23 +34,24 @@ function App() {
       onSubmit={async (e) => {
         e.preventDefault();
         try {
-          await api("login", { email });
-          set("Check your local inbox.");
-        } catch {
-          set("Access denied.");
+          await api("login", { password });
+          setPassword("");
+          sign(true);
+        } catch (error) {
+          set(error instanceof Error && error.message.includes("one minute") ? error.message : "Sign-in failed. Check the workspace password.");
         }
       }}
     >
       <small>PRIVATE WORKSPACE</small>
       <h1>Sign in</h1>
       <TextField
-        aria-label="Email"
-        type="email"
-        placeholder="Email address"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        aria-label="Workspace password" autoComplete="current-password" required
+        type="password"
+        placeholder="Workspace password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
       />
-      <Button type="submit">Send magic link</Button>
+      <Button type="submit">Sign in</Button>
       <p role="status">{status}</p>
     </form>
   );

@@ -28,6 +28,12 @@ adapt(
         (n, n, 'title="Switch request" items={window.shell.requests}')
         for n in (610, 735)
     ],
+    [
+        (
+            'label: "Log out", icon:',
+            'label: "Log out", onSelect: () => window.shell.logout(), icon:',
+        )
+    ],
 )
 adapt(
     "assistant-home",
