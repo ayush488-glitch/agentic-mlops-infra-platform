@@ -88,4 +88,7 @@ def me(email=Depends(user)):
 from api.connectors.routes import router
 app.include_router(router, dependencies=[Depends(user)])
 
+from api.serving.local import router as serving
+app.include_router(serving, dependencies=[Depends(user)])
+
 app.mount("/", StaticFiles(directory="/web" if container else "web/dist", html=True))
